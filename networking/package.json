@@ -1,0 +1,6 @@
+{
+  "name": "@jessica-interface/networking",
+  "scripts": {
+    "build": "rootsdk build proto"
+  }
+}

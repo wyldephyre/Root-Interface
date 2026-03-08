@@ -1,0 +1,33 @@
+{
+  "name": "@jessica-interface/app",
+  "description": "jessica-interface",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "@rootsdk/client-app": "*",
+    "@rootsdk/server-app": "*",
+    "@jessica-interface/gen-client": "file:./networking/gen/client",
+    "@jessica-interface/gen-server": "file:./networking/gen/server",
+    "@jessica-interface/gen-shared": "file:./networking/gen/shared"
+  },
+  "devDependencies": {
+    "@rootsdk/dev-tools": "*",
+    "typescript": "^5.8.2",
+    "@types/node": "^22.10.2"
+  },
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "build:ordered": "npm run build -w @jessica-interface/networking && npm run build -w @jessica-interface/server && npm run build -w @jessica-interface/client",
+    "package": "rootsdk package",
+    "deploy": "rootsdk upload",
+    "clean": "node clean.js"
+  },
+  "workspaces": {
+    "packages": [
+      "./networking",
+      "./server",
+      "./client"
+    ]
+  }
+}

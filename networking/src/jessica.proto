@@ -1,0 +1,169 @@
+syntax = "proto3";
+
+// ============================================================
+// Shared / Common
+// ============================================================
+
+message StandardError {
+  bool success = 1;
+  string error_code = 2;
+  string error_message = 3;
+  bool cached_data = 4;
+  string cache_timestamp = 5;
+}
+
+// ============================================================
+// Empire Status
+// ============================================================
+
+message EmpireLayerStatus {
+  string layer = 1;
+  string status = 2;
+  repeated string blockers = 3;
+  string next_action = 4;
+  string last_updated = 5;
+  string owner = 6;
+}
+
+message GetEmpireStatusRequest {}
+
+message EmpireStatusResponse {
+  StandardError error = 1;
+  repeated EmpireLayerStatus layers = 2;
+}
+
+message RefreshEmpireStatusRequest {}
+
+service EmpireStatusService {
+  rpc GetEmpireStatus(GetEmpireStatusRequest) returns (EmpireStatusResponse);
+  rpc RefreshEmpireStatus(RefreshEmpireStatusRequest) returns (EmpireStatusResponse);
+}
+
+// ============================================================
+// Health Tracker
+// ============================================================
+
+message HealthEntry {
+  string id = 1;
+  string notion_page_id = 2;
+  int32 mood = 3;
+  int32 energy = 4;
+  double sleep_hours = 5;
+  int32 sleep_quality = 6;
+  string notes = 7;
+  string logged_at = 8;
+  string sync_status = 9;
+}
+
+message LogHealthEntryRequest {
+  int32 mood = 1;
+  int32 energy = 2;
+  double sleep_hours = 3;
+  int32 sleep_quality = 4;
+  string notes = 5;
+}
+
+message HealthLogResponse {
+  StandardError error = 1;
+  HealthEntry entry = 2;
+}
+
+message GetHealthHistoryRequest {
+  int32 days = 1;
+}
+
+message HealthHistoryResponse {
+  StandardError error = 1;
+  repeated HealthEntry entries = 2;
+}
+
+message SyncPendingHealthRequest {}
+
+message SyncPendingHealthResponse {
+  StandardError error = 1;
+  int32 synced_count = 2;
+  int32 failed_count = 3;
+}
+
+service HealthService {
+  rpc LogHealthEntry(LogHealthEntryRequest) returns (HealthLogResponse);
+  rpc GetHealthHistory(GetHealthHistoryRequest) returns (HealthHistoryResponse);
+  rpc SyncPendingHealth(SyncPendingHealthRequest) returns (SyncPendingHealthResponse);
+}
+
+// ============================================================
+// Task Manager
+// ============================================================
+
+message Task {
+  string notion_page_id = 1;
+  string title = 2;
+  string status = 3;
+  string priority = 4;
+  string layer = 5;
+  string due_date = 6;
+  string notes = 7;
+}
+
+message GetTasksRequest {
+  string layer_filter = 1;
+  string status_filter = 2;
+}
+
+message TasksResponse {
+  StandardError error = 1;
+  repeated Task tasks = 2;
+}
+
+message CompleteTaskRequest {
+  string notion_page_id = 1;
+}
+
+message CompleteTaskResponse {
+  StandardError error = 1;
+  Task task = 2;
+}
+
+message CreateTaskRequest {
+  string title = 1;
+  string layer = 2;
+  string priority = 3;
+  string notes = 4;
+}
+
+message CreateTaskResponse {
+  StandardError error = 1;
+  Task task = 2;
+}
+
+service TaskService {
+  rpc GetTasks(GetTasksRequest) returns (TasksResponse);
+  rpc CompleteTask(CompleteTaskRequest) returns (CompleteTaskResponse);
+  rpc CreateTask(CreateTaskRequest) returns (CreateTaskResponse);
+}
+
+// ============================================================
+// Calendar
+// ============================================================
+
+message CalendarEvent {
+  string notion_page_id = 1;
+  string title = 2;
+  string start_date = 3;
+  string end_date = 4;
+  bool all_day = 5;
+  string type = 6;
+  string description = 7;
+  string location = 8;
+}
+
+message GetCalendarEventsRequest {}
+
+message CalendarEventsResponse {
+  StandardError error = 1;
+  repeated CalendarEvent events = 2;
+}
+
+service CalendarService {
+  rpc GetCalendarEvents(GetCalendarEventsRequest) returns (CalendarEventsResponse);
+}

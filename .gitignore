@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Environment and secrets (do not commit)
+.env
+server/.env
+*.env.local
+
+# Build output
+client/dist/
+server/dist/
+networking/gen/
+
+# Root SDK local state
+server/rootsdk.sqlite3
+
+# Logs and misc
+npm-debug.log*
+*.log
+.DS_Store
+
+# IDE / editor
+.cursor/
+.vscode/
+*.swp
+*.swo
